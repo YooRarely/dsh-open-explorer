@@ -46,5 +46,5 @@ npm test
 
 - 使用 `conversation.session.header.actions` additive Slot，不替换 Harness 的会话标题。
 - 使用标准 `useWorkspaces` / `useSessions` props 获取当前 Workspace 根目录。
-- 使用 Harness 已有的 `ctx.workspaces.openPath()`，因此插件不自行启动 shell、PowerShell 或其他外部命令。
-- Host half 只提供 Loader 可加载的空插件；系统资源管理器调用由 Harness Host 的原生路径打开器负责。
+- 使用标准 `connection.api.host.openPath()` 直接请求 Harness Host，绕过 `dsh-better-sidebar` 对 `ctx.workspaces.openPath()` 的客户端拦截。
+- 插件不自行启动 shell、PowerShell 或其他外部命令；系统资源管理器调用由 Harness Host 的原生路径打开器负责。

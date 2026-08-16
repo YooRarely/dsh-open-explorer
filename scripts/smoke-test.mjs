@@ -32,14 +32,18 @@ const plugin = handoff.factory(name => {
   assert.equal(name, 'react')
   return React
 })
-assert.deepEqual(Array.from(plugin.inject), ['slots', 'workspaces'])
+assert.deepEqual(Array.from(plugin.inject), ['slots', 'connection'])
 
 let openedPath
 const ctx = {
-  workspaces: {
-    openPath(path) {
-      openedPath = path
-      return Promise.resolve()
+  connection: {
+    api: {
+      host: {
+        openPath({ path }) {
+          openedPath = path
+          return Promise.resolve({ result: { ok: true, value: { opened: true } } })
+        },
+      },
     },
   },
   slots: {

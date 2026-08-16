@@ -100,14 +100,17 @@ globalThis.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'workspaces'],
+      inject: ['slots', 'connection'],
       apply(ctx) {
         ctx.slots.inject(SLOT, () => ctx.slots.register({
           name: SLOT,
           id: ID,
           order: 30,
           inject: () => ({
-            openWorkspace: path => ctx.workspaces.openPath(path),
+            openWorkspace: async path => {
+               const response = await ctx.connection.api.host.openPath({ path })
+               if (!response.result.ok) throw new Error(response.result.error.message)
+             },
           }),
         }, OpenExplorerAction))
       },
