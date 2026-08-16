@@ -2,12 +2,12 @@
 
 > 为 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) Web GUI 提供便捷的 Workspace 文件夹打开入口。
 
-`dsh-open-explorer` 会在 DSH 中提供两个入口：工作区 `...` 菜单中的“在资源管理器中打开”，以及会话标题右侧的文件夹按钮。点击后，系统文件管理器会直接打开当前 Workspace 根目录。
+`dsh-open-explorer` 会在 DSH 会话标题右侧提供文件夹按钮。点击后，插件通过 DSH 的公开 Client Connection Host RPC，请求运行 DSH 的主机直接打开当前 Workspace 根目录。
 
 ## 界面
 
 | 工作区菜单 | 会话标题按钮 |
-| :---: | :---: |
+| --- | --- |
 | <img src="./assets/workspace-menu.png" alt="工作区菜单中的在资源管理器中打开" width="420" /> | <img src="./assets/header-button.png" alt="会话标题右侧的在资源管理器中打开按钮" width="420" /> |
 
 ## 功能
@@ -15,8 +15,16 @@
 - 在工作区右侧的 `...` 菜单中添加“在资源管理器中打开”。
 - 在当前会话标题右侧提供文件夹按钮。
 - 打开当前 Workspace 根目录，而不是某个单独文件。
-- 与 `dsh-better-sidebar` 共存，不会把操作改成在内置侧边栏中打开。
+- 不修改或依赖 DSH 源码；只使用公开的 Client Connection Host RPC 和 Header Slot。
+- 直接请求 Host 的原生打开能力，不会被可选的内置侧边栏路径拦截。
 - 支持 Windows、macOS、Linux 和 WSL 的系统目录打开方式。
+- 针对当前 npm DSH 的工作区点点点菜单，使用基于 ARIA 语义的浏览器兼容适配，将“在资源管理器中打开”插入现有菜单；适配失效时仍保留标题栏按钮。
+
+## 工作区菜单兼容适配
+
+当前 npm DSH 版本没有公开的工作区菜单 Slot，菜单由 DSH 自己渲染。插件不会替换整个工作区区域，也不依赖 DSH 私有 React 组件，而是识别公开 DOM 语义（工作区 `treeitem`、工作区操作按钮和 `menuitem`），在当前菜单打开时添加一个可撤销的菜单项。
+
+这是一层针对当前 npm DSH 菜单语义的防御性适配：如果未来 DSH 改变这些 ARIA 语义，菜单项会安全地不显示，但标题栏按钮仍可使用。
 
 ## 安装
 
@@ -51,7 +59,7 @@ dsh plugin --profile web add <path-to-this-checkout>
 
 1. 打开 DeepSeek Harness Web 界面。
 2. 进入一个已经关联 Workspace 的会话。
-3. 点击工作区右侧的 `...`，选择“在资源管理器中打开”；或者点击会话标题右侧的文件夹按钮。
+3. 点击会话标题右侧的文件夹按钮。
 4. 系统文件管理器会打开该 Workspace 的根目录。
 
 ## 支持的平台
@@ -65,7 +73,7 @@ dsh plugin --profile web add <path-to-this-checkout>
 
 如果通过远程浏览器访问 DSH，目录会在**运行 DSH 的主机**上打开，而不是浏览器所在电脑上。
 
-工作区菜单入口需要使用包含 Workspace 菜单扩展点的 Harness 版本。较旧版本仍可使用会话标题右侧的文件夹按钮。
+本插件只依赖公开的会话标题 Header Slot 和 Client Connection Host RPC，不需要修改或启动 DeepSeek Harness 源码。
 
 ## 开发检查
 
