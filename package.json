@@ -17,6 +17,11 @@
     "LICENSE"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/YooRarely/dsh-open-explorer.git"
+  },
+  "homepage": "https://github.com/YooRarely/dsh-open-explorer#readme",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

@@ -8,6 +8,8 @@
 
 <p align="center">
   在 DeepSeek Harness 中一键打开当前 Workspace 的系统文件管理器。
+  <br />
+  <a href="https://github.com/YooRarely/dsh-open-explorer">GitHub 仓库</a>
 </p>
 
 ## 功能
@@ -22,16 +24,14 @@
 
 ### 从 GitHub 安装（推荐）
 
-将下面的地址替换为实际 GitHub 用户名：
-
 ```powershell
-dsh plugin --profile web add https://github.com/<你的 GitHub 用户名>/dsh-open-explorer.git
+dsh plugin --profile web add https://github.com/YooRarely/dsh-open-explorer.git
 ```
 
 如果你是从 DeepSeek Harness 源码运行：
 
 ```powershell
-pnpm dsh plugin --profile web add https://github.com/<你的 GitHub 用户名>/dsh-open-explorer.git
+pnpm dsh plugin --profile web add https://github.com/YooRarely/dsh-open-explorer.git
 ```
 
 ### 从本地目录安装
