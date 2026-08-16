@@ -10,8 +10,11 @@ globalThis.__ModuleLoader__.load({
   id: 'dsh-open-explorer',
   factory(require) {
     const React = require('react')
+    const { MenuAction } = require('@deepseek-ai/dsh-client-ui-primitives')
     const SLOT = 'conversation.session.header.actions'
+    const WORKSPACE_MENU_SLOT = 'sidebar.workspaces.menu.action'
     const ID = 'dsh-open-explorer'
+    const MENU_ID = 'dsh-open-explorer-workspace-menu'
 
     const baseButtonStyle = {
       alignItems: 'center',
@@ -99,20 +102,39 @@ globalThis.__ModuleLoader__.load({
       )
     }
 
+    function OpenWorkspaceMenuAction(props) {
+      const open = () => {
+        props.close()
+        Promise.resolve(props.openWorkspace(props.path)).catch(() => {})
+      }
+      return React.createElement(MenuAction, {
+        icon: React.createElement(FolderIcon, null),
+        label: '在资源管理器中打开',
+        onClick: open,
+      })
+    }
+
     return {
       inject: ['slots', 'connection'],
       apply(ctx) {
+        const openWorkspace = async path => {
+          const response = await ctx.connection.api.host.openPath({ path })
+          if (!response.result.ok) throw new Error(response.result.error.message)
+        }
+        const injectOpenWorkspace = () => ({ openWorkspace })
+
         ctx.slots.inject(SLOT, () => ctx.slots.register({
           name: SLOT,
           id: ID,
           order: 30,
-          inject: () => ({
-            openWorkspace: async path => {
-               const response = await ctx.connection.api.host.openPath({ path })
-               if (!response.result.ok) throw new Error(response.result.error.message)
-             },
-          }),
+          inject: injectOpenWorkspace,
         }, OpenExplorerAction))
+        ctx.slots.inject(WORKSPACE_MENU_SLOT, () => ctx.slots.register({
+          name: WORKSPACE_MENU_SLOT,
+          id: MENU_ID,
+          order: 30,
+          inject: injectOpenWorkspace,
+        }, OpenWorkspaceMenuAction))
       },
     }
   },

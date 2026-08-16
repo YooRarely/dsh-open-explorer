@@ -2,7 +2,7 @@
 
 为 DeepSeek Harness Web 界面增加一个“在资源管理器中打开工作区”按钮。
 
-按钮出现在当前会话标题右侧。点击后，插件读取当前会话所属的 Workspace 根目录，并调用 Harness 内置的 `workspaces.openPath()` 能力交给宿主操作系统打开：Windows 使用文件资源管理器，macOS 和 Linux 使用系统默认目录打开器。
+插件在当前会话标题右侧和工作区 `...` 菜单中提供“在资源管理器中打开”。点击后，插件读取 Workspace 根目录，并直接调用 Harness Host 的原生路径打开接口：Windows 使用文件资源管理器，macOS 和 Linux 使用系统默认目录打开器。
 
 ## 安装
 
@@ -44,7 +44,8 @@ npm test
 
 ## 设计
 
-- 使用 `conversation.session.header.actions` additive Slot，不替换 Harness 的会话标题。
+- 使用 `conversation.session.header.actions` additive Slot 和 `sidebar.workspaces.menu.action` additive Slot，不替换 Harness 的会话标题或工作区列表。
 - 使用标准 `useWorkspaces` / `useSessions` props 获取当前 Workspace 根目录。
 - 使用标准 `connection.api.host.openPath()` 直接请求 Harness Host，绕过 `dsh-better-sidebar` 对 `ctx.workspaces.openPath()` 的客户端拦截。
 - 插件不自行启动 shell、PowerShell 或其他外部命令；系统资源管理器调用由 Harness Host 的原生路径打开器负责。
+- 工作区菜单 action 需要包含该 Slot 的 Harness 版本；旧版本仍可使用标题右侧按钮。

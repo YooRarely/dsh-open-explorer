@@ -29,8 +29,11 @@ const React = {
   },
 }
 const plugin = handoff.factory(name => {
-  assert.equal(name, 'react')
-  return React
+  if (name === 'react') return React
+  if (name === '@deepseek-ai/dsh-client-ui-primitives') {
+    return { MenuAction: 'menu-action' }
+  }
+  throw new Error(`unexpected dependency: ${name}`)
 })
 assert.deepEqual(Array.from(plugin.inject), ['slots', 'connection'])
 
@@ -48,7 +51,10 @@ const ctx = {
   },
   slots: {
     inject(name, callback) {
-      assert.equal(name, 'conversation.session.header.actions')
+      assert.ok([
+        'conversation.session.header.actions',
+        'sidebar.workspaces.menu.action',
+      ].includes(name))
       callback()
     },
     register(options, component) {
@@ -58,11 +64,14 @@ const ctx = {
   },
 }
 plugin.apply(ctx)
-assert.equal(registrations.length, 1)
-assert.equal(registrations[0].options.id, 'dsh-open-explorer')
+assert.equal(registrations.length, 2)
+const headerRegistration = registrations.find(({ options }) => options.id === 'dsh-open-explorer')
+const menuRegistration = registrations.find(({ options }) => options.id === 'dsh-open-explorer-workspace-menu')
+assert.ok(headerRegistration)
+assert.ok(menuRegistration)
 
-const injected = registrations[0].options.inject()
-const element = registrations[0].component({
+const injected = headerRegistration.options.inject()
+const element = headerRegistration.component({
   sessionId: 'session-1',
   useSessions: select => select({ byId: { 'session-1': { cwd: 'C:\\fallback' } } }),
   useWorkspaces: select => select({
@@ -75,6 +84,22 @@ assert.equal(element.props['aria-label'], '在资源管理器中打开工作区'
 element.props.onClick()
 await Promise.resolve()
 await Promise.resolve()
+assert.equal(openedPath, 'C:\\workspace')
+
+const closeMenu = () => { closeMenu.called = true }
+closeMenu.called = false
+const menuElement = menuRegistration.component({
+  workspaceId: 'workspace-1',
+  label: 'Workspace',
+  path: 'C:\\workspace',
+  close: closeMenu,
+  ...menuRegistration.options.inject(),
+})
+assert.equal(menuElement.type, 'menu-action')
+assert.equal(menuElement.props.label, '在资源管理器中打开')
+menuElement.props.onClick()
+await Promise.resolve()
+assert.equal(closeMenu.called, true)
 assert.equal(openedPath, 'C:\\workspace')
 
 console.log('client smoke test: ok')
