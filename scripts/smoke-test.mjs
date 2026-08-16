@@ -15,7 +15,7 @@ const sandbox = {
 }
 sandbox.globalThis = sandbox
 vm.runInNewContext(source, sandbox, { filename: 'client.js' })
-assert.equal(handoff?.id, 'dsh-open-workspace')
+assert.equal(handoff?.id, 'dsh-open-explorer')
 assert.equal(typeof handoff?.factory, 'function')
 
 const registrations = []
@@ -55,7 +55,7 @@ const ctx = {
 }
 plugin.apply(ctx)
 assert.equal(registrations.length, 1)
-assert.equal(registrations[0].options.id, 'dsh-open-workspace')
+assert.equal(registrations[0].options.id, 'dsh-open-explorer')
 
 const injected = registrations[0].options.inject()
 const element = registrations[0].component({

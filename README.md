@@ -1,4 +1,4 @@
-# dsh-open-workspace
+# dsh-open-explorer
 
 为 DeepSeek Harness Web 界面增加一个“在资源管理器中打开工作区”按钮。
 
@@ -9,19 +9,25 @@
 从已发布的 GitHub 仓库安装：
 
 ```powershell
-dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-open-workspace
+dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-open-explorer
+```
+
+如果随后发布到 npm，也可以直接使用包名：
+
+```powershell
+dsh plugin --profile web add dsh-open-explorer
 ```
 
 如果从源码运行 DeepSeek Harness，请把 `dsh` 替换为 `pnpm dsh`：
 
 ```powershell
-pnpm dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-open-workspace
+pnpm dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-open-explorer
 ```
 
 本地测试插件时，在本目录的上一级执行：
 
 ```powershell
-pnpm dsh plugin --profile web add ./dsh-open-workspace
+pnpm dsh plugin --profile web add ./dsh-open-explorer
 ```
 
 安装完成后重启 Web 进程并刷新页面。插件安装在 `$DSH_HOME/profiles/web`，不属于 Harness 源码目录。

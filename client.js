@@ -1,5 +1,5 @@
 /*
- * Browser bundle for dsh-open-workspace.
+ * Browser bundle for dsh-open-explorer.
  *
  * This file is intentionally a small prebuilt CommonJS-style bundle. DSH's
  * client module loader provides the require function and consumes the factory
@@ -7,11 +7,11 @@
  */
 
 globalThis.__ModuleLoader__.load({
-  id: 'dsh-open-workspace',
+  id: 'dsh-open-explorer',
   factory(require) {
     const React = require('react')
     const SLOT = 'conversation.session.header.actions'
-    const ID = 'dsh-open-workspace'
+    const ID = 'dsh-open-explorer'
 
     const baseButtonStyle = {
       alignItems: 'center',
@@ -53,7 +53,7 @@ globalThis.__ModuleLoader__.load({
       )
     }
 
-    function OpenWorkspaceAction(props) {
+    function OpenExplorerAction(props) {
       const items = props.useWorkspaces(state => state.items)
       const session = props.useSessions(state => state.byId[props.sessionId])
       const workspace = items.find(item => item.sessionIds.includes(props.sessionId))
@@ -109,7 +109,7 @@ globalThis.__ModuleLoader__.load({
           inject: () => ({
             openWorkspace: path => ctx.workspaces.openPath(path),
           }),
-        }, OpenWorkspaceAction))
+        }, OpenExplorerAction))
       },
     }
   },

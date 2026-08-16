@@ -1,5 +1,5 @@
 {
-  "name": "dsh-open-workspace",
+  "name": "dsh-open-explorer",
   "version": "0.1.0",
   "description": "Adds a one-click button to open the current DeepSeek Harness workspace in the host file manager.",
   "type": "module",

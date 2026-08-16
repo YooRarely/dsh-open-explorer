@@ -1,4 +1,4 @@
 # Add the browser plugin to the active Cordis composition.
 - insert:
-    - id: dsh-open-workspace
-      name: dsh-open-workspace
+    - id: dsh-open-explorer
+      name: dsh-open-explorer
