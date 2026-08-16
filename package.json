@@ -1,0 +1,35 @@
+{
+  "name": "dsh-open-workspace",
+  "version": "0.1.0",
+  "description": "Adds a one-click button to open the current DeepSeek Harness workspace in the host file manager.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --check index.js && node --check client.js && node scripts/check-package.mjs && node scripts/smoke-test.mjs"
+  }
+}
